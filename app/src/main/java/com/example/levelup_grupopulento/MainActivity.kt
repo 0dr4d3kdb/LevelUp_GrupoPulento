@@ -11,26 +11,26 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.levelup_grupopulento.ui.screens.PostScreen
 import com.example.levelup_grupopulento.ui.theme.LevelUp_GrupoPulentoTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        WindowCompat.setDecorFitsSystemWindows(window,false)
         setContent {
             LevelUp_GrupoPulentoTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                val postViewmodel: com.example.levelup_grupopulento.viewmodel.PostViewmodel = viewModel()
+
+                PostScreen(viewModel = postViewmodel)
             }
         }
     }
 }
 
-@Composable
+/*@Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
         text = "Hello $name!",
@@ -44,4 +44,4 @@ fun GreetingPreview() {
     LevelUp_GrupoPulentoTheme {
         Greeting("Android")
     }
-}
+}*/
